@@ -4,11 +4,12 @@ import { imagePath, navigation, sitePath, studio, type PagePath } from '../lib/s
 
 interface Props {
   title: string;
-  page?: PagePath;
+  page?: PagePath | '/privacy.html';
   description?: string;
+  showFooter?: boolean;
 }
 
-const { title, page, description = studio.description } = Astro.props;
+const { title, page, description = studio.description, showFooter = true } = Astro.props;
 const canonical = page && Astro.site ? new URL(sitePath(page), Astro.site).href : undefined;
 const shareImage = imagePath(page === '/' ? 'gods-on-duty' : 'studio-logo');
 const emailLink = `mailto:${studio.email}`;
@@ -58,7 +59,7 @@ const emailLink = `mailto:${studio.email}`;
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
+    {showFooter && <footer class="site-footer">
       <div class="shell footer-inner">
         <div class="footer-studio">
           <a class="footer-brand" href={sitePath('/')} translate="no">{studio.name}</a>
@@ -70,7 +71,7 @@ const emailLink = `mailto:${studio.email}`;
           <p><a href={emailLink}>{studio.email}</a></p>
         </div>
       </div>
-    </footer>
+    </footer>}
     <script>
       const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
       const navigation = document.querySelector<HTMLElement>('#site-navigation');
